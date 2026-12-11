@@ -1,0 +1,10 @@
+base:
+  random_state: 39
+
+preprocessing:
+  test_size: 0.3
+
+train:
+  C: 10.0
+  max_iter: 1000
+  cv_folds: 5

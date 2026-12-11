@@ -1,0 +1,133 @@
+schema: '2.0'
+stages:
+  preprocessing:
+    cmd: python src/preprocessing.py
+    deps:
+    - path: data/data_ingestion/test_cleaned.csv
+      hash: md5
+      md5: 972ba44f5fceb30c40c19b123a7e5f69
+      size: 64092
+    - path: data/data_ingestion/train_cleaned.csv
+      hash: md5
+      md5: f6af185dab763291ca8246241237252a
+      size: 124404
+    - path: src/preprocessing.py
+      hash: md5
+      md5: b3381bdddad8f0f3a8c50d4ce8ac2e85
+      size: 3697
+    params:
+      params.yaml:
+        base.random_state: 39
+        preprocessing.test_size: 0.3
+    outs:
+    - path: data/processed/
+      hash: md5
+      md5: 76e9871f7f72e512054837e6087ebcf7.dir
+      size: 186772
+      nfiles: 5
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: config/config.yaml
+      hash: md5
+      md5: 7188815a120b8744411319edec5c69d9
+      size: 1164
+    - path: data/raw/test.csv
+      hash: md5
+      md5: 384ff19e433fbc285372ebfb43447d1c
+      size: 63850
+    - path: data/raw/train.csv
+      hash: md5
+      md5: e8c4560161dc3c8571b5b2db25be3294
+      size: 122403
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: a4441fbde33a9fbcfc73bf3d49e154aa
+      size: 5399
+    outs:
+    - path: data/data_ingestion/test_cleaned.csv
+      hash: md5
+      md5: 972ba44f5fceb30c40c19b123a7e5f69
+      size: 64092
+    - path: data/data_ingestion/train_cleaned.csv
+      hash: md5
+      md5: f6af185dab763291ca8246241237252a
+      size: 124404
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: config/config.yaml
+      hash: md5
+      md5: 7188815a120b8744411319edec5c69d9
+      size: 1164
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: 53c5f7832f78e6e9a05e43354d6cd896
+      size: 84327
+    - path: data/processed/X_val.csv
+      hash: md5
+      md5: ed3c403855e2e938309fe444bef16234
+      size: 36223
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 913e1969a775ee6deb1d6e01fe173fa8
+      size: 4213
+    - path: data/processed/y_val.csv
+      hash: md5
+      md5: 9d490bc9d3f65dd60edfb9215a39f49e
+      size: 1813
+    - path: src/train.py
+      hash: md5
+      md5: 8d4d234a107f3865521d6389803a3ff0
+      size: 8701
+    params:
+      params.yaml:
+        base.random_state: 39
+        train.C: 10.0
+        train.cv_folds: 5
+        train.max_iter: 1000
+    outs:
+    - path: data/train/val_predictions.csv
+      hash: md5
+      md5: 9730ff64dab67139077ce568d9792922
+      size: 3018
+    - path: models/logistic_model.pkl
+      hash: md5
+      md5: e000d7b9450b723c00484d3c4d268042
+      size: 5219
+    - path: reports/classification_report.txt
+      hash: md5
+      md5: 0b97cec935699b2e34251404a97aa3e3
+      size: 444
+    - path: reports/confusion_matrix.csv
+      hash: md5
+      md5: 36e9a45ae6a215747150da3a85ec0f17
+      size: 53
+    - path: reports/metrics.json
+      hash: md5
+      md5: eb4c7c2c7b4b294cef66cf47d26bea45
+      size: 104
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: config/config.yaml
+      hash: md5
+      md5: 7188815a120b8744411319edec5c69d9
+      size: 1164
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 34a2ae556cb17ef8afe37760fef26122
+      size: 60196
+    - path: models/logistic_model.pkl
+      hash: md5
+      md5: e000d7b9450b723c00484d3c4d268042
+      size: 5219
+    - path: src/evaluate.py
+      hash: md5
+      md5: 5fd285bc873c893534032c157743f6dd
+      size: 1455
+    outs:
+    - path: final_mobile_price_predictions.csv
+      hash: md5
+      md5: 7702ca86d2c34d79f85cd7e651af1d5b
+      size: 6909

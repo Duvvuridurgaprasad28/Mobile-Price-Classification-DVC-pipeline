@@ -1,0 +1,42 @@
+paths:
+  # Stage 1: Raw Data
+  train_path: "data/raw/train.csv"
+  test_path: "data/raw/test.csv"
+
+  # Stage 2: Processed Data (Output of preprocessing.py)
+  processed_dir: "data/processed"
+  X_train_path: "data/processed/X_train.csv"
+  X_val_path: "data/processed/X_val.csv"
+  y_train_path: "data/processed/y_train.csv"
+  y_val_path: "data/processed/y_val.csv"
+  X_test_path: "data/processed/X_test.csv"
+
+  # Stage 3: Train Outputs (Saved inside data/train/ + models/)
+  train_output_dir: "data/train"
+  train_predictions_path: "data/train/val_predictions.csv"
+  model_path: "models/logistic_model.pkl"
+  reports_dir: "reports"
+  metrics_path: "reports/metrics.json"
+  classification_report_path: "reports/classification_report.txt"
+  confusion_matrix_path: "reports/confusion_matrix.csv"
+
+  # Stage 4: Final Evaluation Output
+  predictions_path: "final_mobile_price_predictions.csv"
+
+features:
+  skewed_cols:
+    - fc
+    - px_height
+    - sc_w
+  other_num_cols:
+    - battery_power
+    - clock_speed
+    - int_memory
+    - m_dep
+    - mobile_wt
+    - n_cores
+    - pc
+    - px_width
+    - ram
+    - sc_h
+    - talk_time

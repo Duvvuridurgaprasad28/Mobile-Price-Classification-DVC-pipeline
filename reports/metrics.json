@@ -1,0 +1,5 @@
+{
+    "validation_accuracy": 0.9417,
+    "mean_cv_accuracy": 0.9445,
+    "std_cv_accuracy": 0.0158
+}

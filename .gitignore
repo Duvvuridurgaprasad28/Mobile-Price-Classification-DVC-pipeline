@@ -1,0 +1,36 @@
+# Virtual Environments
+.venv/
+venv/
+env/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+
+# Logs & Temporary Files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+
+# Power BI Binary Files
+*.pbix
+
+# Data & Model Artifacts (Tracked by DVC instead of Git)
+data/raw/*.csv
+data/data_ingestion/
+data/processed/
+data/train/
+models/*.pkl
+models/*.joblib
+final_mobile_price_predictions.csv
+about data.txt
